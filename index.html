@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Tchatchibara SMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-emoji">📱</span>
+      <div>
+        <h1 class="brand-title">Tchatchibara SMS</h1>
+        <p class="brand-sub">by Waze Studio</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="numbers">Numéros</button>
+      <button class="tab" data-tab="admin"><span class="tab-icon">⚙️</span>Admin</button>
+    </div>
+
+    <button class="theme-btn" id="themeToggle" aria-label="Thème">🌙</button>
+  </header>
+
+  <!-- ============ HERO MINI ============ -->
+  <div class="hero-mini">
+    <p>100% gratuit</p>
+  </div>
+
+  <!-- ============ VUE NUMÉROS ============ -->
+  <main class="content" id="viewNumbers">
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">📞</div>
+        <div class="stat-body">
+          <div class="stat-value" id="statNumbers">0</div>
+          <div class="stat-label">NUMÉROS ACTIFS</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-body">
+          <div class="stat-value" id="statSms">0</div>
+          <div class="stat-label">SMS REÇUS</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-body">
+          <div class="stat-value" id="statCountries">0</div>
+          <div class="stat-label">PAYS COUVERTS</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-body">
+          <div class="stat-value">1s</div>
+          <div class="stat-label">TEMPS RÉEL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favoris / Récents -->
+    <div class="chips-row">
+      <button class="chip active" data-chip="all">Tous</button>
+      <button class="chip" data-chip="fav">⭐ Favoris</button>
+      <button class="chip" data-chip="recent">🕒 Récents</button>
+    </div>
+
+    <!-- Barre de recherche + filtres -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Rechercher un numéro," />
+      </div>
+      <select class="select" id="countrySelect">
+        <option value="">Pays</option>
+      </select>
+      <select class="select" id="sortSelect">
+        <option value="default">Trier</option>
+        <option value="new">Nouveaux</option>
+        <option value="active">Actifs</option>
+      </select>
+    </div>
+
+    <!-- Liste des numéros -->
+    <div class="numbers-list" id="numbersList">
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>Chargement des numéros...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ VUE ADMIN ============ -->
+  <main class="content hidden" id="viewAdmin">
+    <div class="admin-card">
+      <h2>Panneau Admin</h2>
+      <p class="admin-sub">Paramètres généraux du site</p>
+
+      <div class="admin-row">
+        <span>Rafraîchissement auto</span>
+        <label class="switch">
+          <input type="checkbox" id="swAutoRefresh" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="admin-row">
+        <span>Intervalle</span>
+        <select class="select small" id="refreshInterval">
+          <option value="5">5 s</option>
+          <option value="10" selected>10 s</option>
+          <option value="30">30 s</option>
+        </select>
+      </div>
+      <div class="admin-row">
+        <span>Notifications SMS</span>
+        <label class="switch">
+          <input type="checkbox" id="swNotify" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="admin-row">
+        <span>Cache API</span>
+        <label class="switch">
+          <input type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button class="admin-btn" id="clearCacheBtn">🗑️ Vider le cache local</button>
+    </div>
+  </main>
+
+  <!-- ============ MODALE INBOX ============ -->
+  <div class="modal hidden" id="inboxModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Boîte de réception</h2>
+          <div class="modal-number">
+            <span id="modalNumber">—</span>
+            <button class="copy-btn" id="copyNumber">Copier</button>
+          </div>
+        </div>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="refresh-btn" id="refreshInbox">🔄 Rafraîchir</button>
+        <button class="ghost-btn" id="clearMessages">🗑️ Vider</button>
+        <button class="ghost-btn" id="exportMessages">⬇️ Export</button>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty-state small">
+          <div class="empty-icon">📭</div>
+          <p>Aucun message reçu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
